@@ -35,7 +35,7 @@ all_transactions = pd.read_csv(csv_filename)
 all_transactions['Time'] = pd.to_datetime(all_transactions['Time'], format = 'mixed').dt.date
 
 # only sells
-subset1 = all_transactions[all_transactions['Result'].notna()][['Time', 'Result']]
+subset1 = all_transactions[all_transactions['Action'] == 'Market sell'][['Time', 'Result']]
 subset1['Arfolyam'] = subset1['Time'].apply(mnb_client_handler)
 subset1['PnL'] = subset1.apply(lambda row: (Decimal(row['Result']) * row['Arfolyam']).quantize(Decimal('0.01')),
                                axis = 1)
