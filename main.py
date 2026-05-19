@@ -69,14 +69,14 @@ print(final_sum)
 
 # in all_transactions, summarize 'Total' where 'Action' = 'Interest on cash' and 'Currency (Total)' = 'HUF'
 interest_on_cash_HUF = all_transactions[(all_transactions['Action'] == 'Interest on cash') & (all_transactions['Currency (Total)'] == 'HUF')]
-interest_on_cash_HUF_sum = interest_on_cash_HUF['Total'].sum()
+interest_on_cash_HUF_sum = Decimal(interest_on_cash_HUF['Total'].sum())
 print(interest_on_cash_HUF_sum)
 
 interest_on_cash_EUR = all_transactions[(all_transactions['Action'] == 'Interest on cash') & (all_transactions['Currency (Total)'] == 'EUR')]
-interest_on_cash_EUR_sum = interest_on_cash_EUR['Total'].sum()
-print(interest_on_cash_EUR_sum)
-interest_on_cash_EUR_count = interest_on_cash_EUR['Total'].count()
-print(interest_on_cash_EUR_count)
+interest_on_cash_EUR['Arfolyam'] = interest_on_cash_EUR['Time'].apply(mnb_client_handler)
+interest_on_cash_EUR['PnL'] = interest_on_cash_EUR.apply(lambda row: (Decimal(row['Total']) * row['Arfolyam']).quantize(Decimal('0.01')), axis = 1)
+interest_on_cash_EUR_converted_to_HUF_sum = interest_on_cash_EUR['PnL'].sum()
+print(interest_on_cash_EUR_converted_to_HUF_sum)
 
 
 
@@ -106,5 +106,5 @@ print(lending_interest['Total_HUF'].sum())
 
 with open('final_sum.txt', 'w') as f:
     f.write(f'ETF: {final_sum}\n')
-    f.write(f'Interest on cash HUF: {interest_on_cash_HUF_sum} \n')
+    f.write(f'Interest on cash total: {interest_on_cash_HUF_sum + interest_on_cash_EUR_converted_to_HUF_sum} \n')
     f.write(f'Lending interest: {lending_interest["Total_HUF"].sum()} \n')
