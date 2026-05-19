@@ -24,8 +24,14 @@ def mnb_client_handler(datum, currency='EUR', mnb_client=client, max_number_of_a
             datum = datum - timedelta(days = 1)
     return None
 
+if len(sys.argv) < 2:
+    print("Usage: python main.py <csv_filename>")
+    sys.exit(1)
 
-all_transactions = pd.read_csv('from_2024-01-01_to_2024-12-31_MTc0NjIxMDMxMzYxOQ.csv')
+
+csv_filename = sys.argv[1]
+
+all_transactions = pd.read_csv(csv_filename)
 all_transactions['Time'] = pd.to_datetime(all_transactions['Time'], format = 'mixed').dt.date
 
 # only sells
@@ -100,5 +106,3 @@ with open('final_sum.txt', 'w') as f:
     f.write(f'ETF: {final_sum}\n')
     f.write(f'Interest on cash HUF: {interest_on_cash_HUF_sum} \n')
     f.write(f'Lending interest: {lending_interest["Total_HUF"].sum()} \n')
-
-
