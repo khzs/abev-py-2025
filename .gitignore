@@ -1,0 +1,5 @@
+poetry.lock
+
+*.csv
+*.xlsx
+final_sum.txt

@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "abev-py-2025"
+version = "0.1.0"
+description = ""
+authors = ["khzs <khzsolt@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+zeep = "^4.3.1"
+pandas = "^2.2.3"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
