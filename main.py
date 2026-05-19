@@ -83,8 +83,10 @@ print(interest_on_cash_EUR_count)
 
 lending_interest = all_transactions[all_transactions['Action'] == 'Lending interest'].copy()
 lending_interest['Arfolyam'] = lending_interest['Time'].apply(mnb_client_handler)
-lending_interest['Total_HUF'] = lending_interest.apply(lambda row: (Decimal(row['Total']) * row['Arfolyam']).quantize(Decimal('0.01')),
-                              axis = 1)
+if not lending_interest.empty:
+    lending_interest['Total_HUF'] = lending_interest.apply(lambda row: (Decimal(row['Total']) * row['Arfolyam']).quantize(Decimal('0.01')), axis = 1)
+else:
+    lending_interest['Total_HUF'] = 0
 print(lending_interest['Total'].sum())
 print(lending_interest['Total_HUF'].sum())
 
